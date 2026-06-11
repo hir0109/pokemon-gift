@@ -30,6 +30,17 @@ body {
   height: 100%;
 }
 
+/* Couleur de fond unie sur <html> : c'est elle qui s'affiche dans la zone
+ * d'« overscroll » (rebond élastique) en haut et en bas sur mobile, évitant
+ * que les bords des dégradés radiaux du body n'apparaissent.
+ * `overscroll-behavior: none` sur l'élément qui scrolle (<html>) coupe le
+ * rebond : sans lui, les calques `position: fixed` (grain, dégradés) se
+ * décalent sur iOS et donnent l'impression d'un « bruit » derrière la page. */
+html {
+  background-color: var(--color-vault);
+  overscroll-behavior: none;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--color-cream);
@@ -40,6 +51,7 @@ body {
     radial-gradient(circle at 50% 40%, var(--color-vault-2), var(--color-vault) 70%);
   background-attachment: fixed;
   overflow-x: hidden;
+  overscroll-behavior-y: none;
   -webkit-tap-highlight-color: transparent;
   text-rendering: optimizeLegibility;
 }

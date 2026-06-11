@@ -14,7 +14,7 @@ export const CONFIG = {
 
   /** Filet de sécurité d'anniversaire : révélé À LA FIN seulement. Si la partie
    *  finit sous ce montant (ex. explosion à 0€), on offre quand même ça. */
-  birthdayFloor: 50,
+  birthdayFloor: 80,
 
   /** Plateau « Voltorb Flip ». Le deck = `voltorbs` 💥 + `gains` Pokéballs (+€)
    *  + `malus` Team Rocket (−€, des péripéties qui font BAISSER la cagnotte).
