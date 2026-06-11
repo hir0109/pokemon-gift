@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ---- Theme tokens ---------------------------------------------------- */
+@theme {
+  --color-vault: #160a0d;
+  --color-vault-2: #2a1014;
+  --color-vault-3: #3a161b;
+  --color-pokered: #ee1515;
+  --color-pokered-light: #ff4242;
+  --color-gold: #ffd23f;
+  --color-gold-deep: #f5a623;
+  --color-gain: #46e08a;
+  --color-loss: #ff5a47;
+  --color-cream: #fff7ee;
+  --color-ink: #1a0e10;
+}
+
+@theme inline {
+  --font-display: var(--font-luckiest), system-ui, sans-serif;
+  --font-body: var(--font-nunito), system-ui, sans-serif;
+}
+
+/* ---- Base ------------------------------------------------------------ */
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-cream);
+  background-color: var(--color-vault);
+  background-image:
+    radial-gradient(120% 90% at 50% -10%, rgba(238, 21, 21, 0.32), transparent 55%),
+    radial-gradient(80% 60% at 50% 115%, rgba(245, 166, 35, 0.16), transparent 60%),
+    radial-gradient(circle at 50% 40%, var(--color-vault-2), var(--color-vault) 70%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle pokeball dot field + film grain, layered above the gradient */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1.4px, transparent 1.5px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(120% 100% at 50% 30%, #000 30%, transparent 80%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.5;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---- Utilities ------------------------------------------------------- */
+.text-stroke-ink {
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.55);
+  paint-order: stroke fill;
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #fff3c4 0%, var(--color-gold) 45%, var(--color-gold-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(0, 0, 0, 0.5);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.35));
+}
+
+.card-3d {
+  perspective: 1200px;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* ---- Keyframe animations -------------------------------------------- */
+@keyframes float-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55), 0 14px 30px -10px rgba(0,0,0,0.7); }
+  50% { box-shadow: 0 0 34px 4px rgba(255, 210, 63, 0.75), 0 14px 30px -10px rgba(0,0,0,0.7); }
+}
+
+@keyframes danger-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(238, 21, 21, 0.6), 0 12px 26px -8px rgba(0,0,0,0.7); transform: translateY(0); }
+  50% { box-shadow: 0 0 30px 6px rgba(255, 66, 66, 0.85), 0 12px 26px -8px rgba(0,0,0,0.7); transform: translateY(-2px); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anim-float { animation: float-bob 4s ease-in-out infinite; }
+.anim-glow { animation: glow-pulse 1.8s ease-in-out infinite; }
+.anim-danger { animation: danger-pulse 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-float, .anim-glow, .anim-danger { animation: none; }
+}
